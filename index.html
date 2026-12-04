@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>聖誕奶茶店</title>
+<style>
+:root{--pine:#12372a;--pine2:#1d4d3b;--cran:#b3262e;--gold:#e3b64f;--snow:#f6f8f5;--ink:#1b2a24;--mute:#5d6e66;--line:#d9e2dc}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 "PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--snow);padding-bottom:80px}
+h1,h2,h3{font-family:"Songti TC","Noto Serif TC","PMingLiU",serif;margin:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:.6em 1.2em;background:var(--cran);color:#fff}
+button.alt{background:transparent;color:var(--pine);border:1.5px solid var(--pine)}
+button.sm{padding:.3em .9em;font-size:.9rem}
+button.gold{background:var(--gold);color:var(--pine)}
+input,select,textarea{font:inherit;padding:.6em .8em;border:1.5px solid var(--line);border-radius:10px;width:100%;background:#fff;color:var(--ink)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.bar{position:sticky;top:0;z-index:5;background:var(--pine);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:.6rem 1rem}
+.bar b{font-family:"Songti TC","Noto Serif TC",serif;font-size:1.1rem}
+.bar button{background:transparent;color:#fff;padding:.4em .9em}
+.bar button.on{background:var(--cran)}
+.hero{position:relative;overflow:hidden;min-height:78vh;display:grid;place-items:center;text-align:center;color:#fff;background:radial-gradient(circle at 50% 30%,var(--pine2),var(--pine) 70%)}
+.hero-in{position:relative;z-index:2;padding:2rem 1.2rem}
+.hero h1{font-size:clamp(2.6rem,10vw,5rem);letter-spacing:.12em;color:#fff;text-shadow:0 3px 0 var(--cran)}
+.hero p{margin:1rem 0 1.6rem;color:#dfe9e3}
+.lights{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-around;z-index:2;border-top:3px solid #0b241b}
+.lights i{width:14px;height:20px;border-radius:50% 50% 55% 55%;margin-top:3px;animation:bl 2.4s infinite}
+@keyframes bl{50%{opacity:.35}}
+.flake{position:absolute;top:-10px;color:#fff;opacity:.8;animation:fall linear infinite;z-index:1}
+@keyframes fall{to{transform:translateY(105vh) translateX(30px)}}
+@media(prefers-reduced-motion:reduce){.flake,.lights i{animation:none}}
+main{max-width:980px;margin:0 auto;padding:1.4rem 1rem}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}
+.chip{background:#fff;color:var(--pine);border:1.5px solid var(--line)}
+.chip.on{background:var(--pine);color:#fff;border-color:var(--pine)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column}
+.card .ph{aspect-ratio:1;background:#e8efe9 center/cover;display:grid;place-items:center;font-size:2.4rem}
+.card div.t{padding:.7rem .9rem}
+.card h3{font-size:1.05rem}
+.card p{margin:.2rem 0;color:var(--mute);font-size:.9rem}
+.tag{display:inline-block;font-size:.78rem;background:#fbeaea;color:var(--cran);border-radius:6px;padding:0 .5em;margin-right:.3em}
+.empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:3rem 0}
+.cartbar{position:fixed;left:0;right:0;bottom:0;padding:.8rem 1rem;background:#fff;border-top:1px solid var(--line);display:none;z-index:6}
+.cartbar button{width:100%;padding:.8em}
+.pill{display:flex;gap:.5rem;flex-wrap:wrap;margin:.4rem 0 1rem}
+.pill label{border:1.5px solid var(--line);border-radius:999px;padding:.3em 1em;cursor:pointer}
+.pill input{display:none}
+.pill label:has(input:checked){background:var(--pine);color:#fff;border-color:var(--pine)}
+dialog{border:0;border-radius:16px;padding:1.3rem;width:min(440px,94vw);max-height:90vh}
+dialog::backdrop{background:rgba(10,30,22,.6)}
+.order{background:#fff;border:1px solid var(--line);border-left:6px solid var(--cran);border-radius:12px;padding:1rem;margin:0 0 1rem}
+.order.s-making{border-left-color:var(--gold)}.order.s-ready{border-left-color:#2c8a5a}.order.s-picked{border-left-color:#aaa;opacity:.7}
+.no{font:700 1.3rem "Songti TC","Noto Serif TC",serif}
+.st{display:inline-block;border-radius:999px;padding:.1em .8em;background:var(--cran);color:#fff;font-size:.85rem}
+.s-making .st{background:var(--gold);color:var(--pine)}.s-ready .st{background:#2c8a5a}.s-picked .st{background:#888}
+.qr{margin:.8rem 0;display:inline-block;padding:10px;background:#fff;border:1px solid var(--line)}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.mut{color:var(--mute);font-size:.9rem}
+.tabs{display:flex;gap:.5rem;margin:1rem 0}
+.lab{display:block;margin:.8rem 0 .2rem;font-weight:600}
+.chk{display:flex;gap:1rem}.chk label{display:flex;gap:.3rem;align-items:center;margin:0;font-weight:400}.chk input{width:auto}
+video{width:100%;max-width:420px;border-radius:12px;background:#000}
+.ok{color:#1f7a4a;font-weight:700}.err{color:var(--cran);font-weight:700}
+footer{text-align:center;padding:2.5rem 0 1rem;font-size:.85rem}
+footer a{color:var(--mute)}
+.thumb{width:46px;height:46px;border-radius:8px;background:#e8efe9 center/cover;flex:none}
+</style></head>
+<body>
+<div class="bar"><b>🎄 聖誕奶茶店</b><div><button id="nHome" class="on" onclick="go('home')">點單</button><button id="nMine" onclick="go('mine')">我的訂單</button></div></div>
+
+<!-- 顧客：點單 -->
+<div id="vHome">
+  <section class="hero">
+    <div class="lights" id="lights"></div><div id="snow"></div>
+    <div class="hero-in"><h1>聖誕奶茶店</h1><p>冬日暖心，一杯 500 mL 的節日滋味</p><button class="gold" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">開始點單</button></div>
+  </section>
+  <main id="menu"><h2>菜單</h2><div class="chips" id="chips"></div><div class="grid" id="grid"><p class="empty">載入中…</p></div></main>
+  <footer><a href="#" onclick="go('admin');return false">管理後台</a></footer>
+</div>
+
+<!-- 顧客：我的訂單 -->
+<main id="vMine" hidden>
+  <h2>我的訂單</h2>
+  <div class="row" style="margin:1rem 0"><input id="qPhone" inputmode="numeric" placeholder="輸入手機號查詢訂單" style="flex:1"><button onclick="setPhone()">查詢</button></div>
+  <div id="mineList"></div>
+</main>
+
+<!-- 管理後台 -->
+<main id="vAdmin" hidden>
+  <h2>管理後台</h2>
+  <div id="aLogin" style="max-width:340px;margin-top:1rem">
+    <input id="aPw" type="password" placeholder="管理員密碼" onkeydown="if(event.key==='Enter')login()">
+    <p id="aMsg" class="err"></p><button onclick="login()">登入</button>
+  </div>
+  <div id="aPanel" hidden>
+    <div class="tabs"><button class="alt sm" id="tOrders" onclick="tab('orders')">訂單</button><button class="alt sm" id="tMenu" onclick="tab('menu')">菜單</button><button class="alt sm" id="tScan" onclick="tab('scan')">掃碼完成</button><button class="alt sm" onclick="logout()">登出</button></div>
+    <div id="pOrders"></div>
+    <div id="pMenu" hidden>
+      <div class="order" style="border-left-color:var(--pine)">
+        <h3 id="fTitle">新增飲品</h3><input type="hidden" id="fId">
+        <label class="lab">名稱</label><input id="fName">
+        <label class="lab">分類</label><input id="fCat" list="catList" placeholder="例如：奶茶、果茶"><datalist id="catList"></datalist>
+        <label class="lab">產品介紹</label><textarea id="fDesc" rows="2"></textarea>
+        <label class="lab">照片（上傳檔案，會自動縮小）</label><input id="fPhoto" type="file" accept="image/*">
+        <label class="lab">容量</label><div class="mut">500 mL（固定）</div>
+        <label class="lab">溫度</label><div class="chk"><label><input type="checkbox" id="fCold" checked>凍飲</label><label><input type="checkbox" id="fHot">熱飲</label></div>
+        <label class="lab">糖分選項（用逗號分隔）</label><input id="fSugar" value="無糖,三分糖,半糖,正常糖">
+        <p style="margin-top:1rem"><button onclick="saveItem()">儲存飲品</button> <button class="alt" onclick="resetForm()">清空</button> <span id="fMsg" class="mut"></span></p>
+      </div>
+      <div id="aItems"></div>
+    </div>
+    <div id="pScan" hidden>
+      <p><button onclick="startScan()">開啟相機掃描顧客二維碼</button></p>
+      <video id="vid" playsinline muted></video><canvas id="cv" hidden></canvas>
+      <p class="lab">或手動輸入二維碼內容</p>
+      <div class="row"><input id="manual" placeholder="例如 261204-001|a1b2c3d4" style="flex:1"><button onclick="doScan(document.getElementById('manual').value)">確認</button></div>
+      <p id="scanMsg"></p>
+    </div>
+  </div>
+</main>
+
+<div class="cartbar" id="cartbar"><button onclick="openCart()" id="cartBtn"></button></div>
+<dialog id="dItem"></dialog>
+<dialog id="dCart"></dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.js"></script>
+<script>
+const API='https://script.google.com/macros/s/AKfycbyc7lbNKZw8wVx3TRERy1oxI3cVQqy9NcrXrhQ67x0Bs1QRvivgUXLJNlMk59-1k6E_/exec'; // Apps Script 網頁應用程式網址
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const split=s=>String(s||'').split(/[,，]/).map(x=>x.trim()).filter(Boolean);
+const ST={new:'未接訂單',making:'製作中',ready:'已完成，請出示二維碼',picked:'已取餐'};
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k)||'';localStorage.setItem(k,v)}catch(e){return ''}}
+let menu=[],cart=[],cat='全部',cur=null,view='home',pw='',curTab='orders',phone=ls('phone'),lastMine='',stream=null,raf=0,lastCode='';
+
+async function api(q){
+  if(API.indexOf('PASTE')==0)throw new Error('尚未設定 API 網址（見 index.html 內的 API 常數）');
+  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(q)});
+  const j=await r.json();if(j.error)throw new Error(j.error);return j;
+}
+
+/* ---------- 版面 ---------- */
+(function deco(){
+  const c=['#d6303b','#e3b64f','#3fae77','#fff'];
+  $('#lights').innerHTML=Array.from({length:18},(_,i)=>`<i style="background:${c[i%4]};animation-delay:${(i%6)*.4}s"></i>`).join('');
+  $('#snow').innerHTML=Array.from({length:36},()=>`<span class="flake" style="left:${Math.random()*100}%;font-size:${8+Math.random()*14}px;animation-duration:${6+Math.random()*9}s;animation-delay:-${Math.random()*10}s">❄</span>`).join('');
+})();
+function go(v){
+  stopScan();view=v;
+  $('#vHome').hidden=v!='home';$('#vMine').hidden=v!='mine';$('#vAdmin').hidden=v!='admin';
+  $('#nHome').classList.toggle('on',v=='home');$('#nMine').classList.toggle('on',v=='mine');
+  updCart();window.scrollTo(0,0);
+  if(v=='mine'){$('#qPhone').value=phone;loadMine(true)}
+}
+
+/* ---------- 菜單 ---------- */
+async function loadMenu(){
+  try{const r=await api({a:'menu'});menu=r.items||[];renderMenu();renderAdminItems()}
+  catch(e){$('#grid').innerHTML=`<p class="empty">${esc(e.message)}</p>`}
+}
+function renderMenu(){
+  const cats=['全部',...new Set(menu.map(i=>i.cat).filter(Boolean))];
+  $('#chips').innerHTML=menu.length?cats.map(c=>`<button class="chip${c===cat?' on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join(''):'';
+  const L=menu.filter(i=>cat==='全部'||i.cat===cat);
+  $('#grid').innerHTML=L.length?L.map(i=>`<div class="card" data-id="${esc(i.id)}"><div class="ph" style="${i.photo?`background-image:url(${i.photo})`:''}">${i.photo?'':'🧋'}</div><div class="t"><h3>${esc(i.name)}</h3><p>${esc(i.desc)}</p><span class="tag">500 mL</span>${split(i.temps).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div></div>`).join(''):'<p class="empty">菜單準備中，敬請期待 🎄</p>';
+}
+$('#chips').onclick=e=>{const c=e.target.closest('.chip');if(c){cat=c.dataset.c;renderMenu()}};
+$('#grid').onclick=e=>{const c=e.target.closest('.card');if(c)openItem(c.dataset.id)};
+
+function openItem(id){
+  cur=menu.find(i=>i.id==id);if(!cur)return;
+  const t=split(cur.temps),s=split(cur.sugars);
+  $('#dItem').innerHTML=`<h2>${esc(cur.name)}</h2><p class="mut">${esc(cur.desc)}</p><p><span class="tag">500 mL</span></p>
+  <b>溫度</b><div class="pill">${t.map((x,i)=>`<label><input type="radio" name="t" value="${esc(x)}" ${i?'':'checked'}>${esc(x)}</label>`).join('')}</div>
+  <b>糖分</b><div class="pill">${s.map((x,i)=>`<label><input type="radio" name="s" value="${esc(x)}" ${i?'':'checked'}>${esc(x)}</label>`).join('')}</div>
+  <b>數量</b> <input id="qty" type="number" min="1" max="20" value="1" style="width:80px">
+  <p class="row" style="margin-top:1.2rem"><button class="alt" onclick="$('#dItem').close()">取消</button><button onclick="addCart()">加入購物車</button></p>`;
+  $('#dItem').showModal();
+}
+function addCart(){
+  const t=document.querySelector('#dItem [name=t]:checked'),s=document.querySelector('#dItem [name=s]:checked');
+  cart.push({id:cur.id,name:cur.name,temp:t?t.value:'',sugar:s?s.value:'',qty:Math.min(20,Math.max(1,+$('#qty').value||1))});
+  $('#dItem').close();updCart();
+}
+function updCart(){
+  const n=cart.reduce((a,b)=>a+b.qty,0);
+  $('#cartbar').style.display=(n&&view=='home')?'block':'none';
+  $('#cartBtn').textContent=`🛒 已選 ${n} 杯・去下單`;
+}
+function openCart(){
+  $('#dCart').innerHTML=`<h2>確認訂單</h2>${cart.map((c,i)=>`<div class="row" style="margin:.5rem 0"><span>${esc(c.name)}（${esc(c.temp)}・${esc(c.sugar)}）×${c.qty}</span><button class="alt sm" onclick="rmCart(${i})">移除</button></div>`).join('')}
+  <label class="lab">手機號</label><input id="cPhone" inputmode="numeric" value="${esc(phone)}" placeholder="8 至 11 位數字">
+  <p id="cMsg" class="err"></p><p class="mut">無需付款，直接下單。</p>
+  <p class="row"><button class="alt" onclick="$('#dCart').close()">繼續選飲品</button><button id="cGo" onclick="submitOrder()">提交訂單</button></p>`;
+  $('#dCart').showModal();
+}
+function rmCart(i){cart.splice(i,1);updCart();cart.length?openCart():$('#dCart').close()}
+async function submitOrder(){
+  const p=$('#cPhone').value.trim();
+  if(!/^\d{8,11}$/.test(p)){$('#cMsg').textContent='請輸入正確的手機號';return}
+  $('#cGo').disabled=true;
+  try{await api({a:'order',phone:p,items:cart});phone=p;ls('phone',p);cart=[];$('#dCart').close();go('mine')}
+  catch(e){$('#cMsg').textContent=e.message;$('#cGo').disabled=false}
+}
+
+/* ---------- 我的訂單 ---------- */
+function setPhone(){phone=$('#qPhone').value.trim();ls('phone',phone);loadMine(true)}
+async function loadMine(force){
+  if(!/^\d{8,11}$/.test(phone)){$('#mineList').innerHTML='<p class="mut">輸入下單時使用的手機號即可查看訂單。</p>';return}
+  try{
+    const r=await api({a:'my',phone}),j=JSON.stringify(r);
+    if(j===lastMine&&!force)return;lastMine=j;
+    $('#mineList').innerHTML=r.orders.length?r.orders.map(o=>`<div class="order s-${o.status}"><div class="row"><span class="no">${esc(o.no)}</span><span class="st">${ST[o.status]||o.status}</span></div>
+      <div class="mut">下單日期：${esc(o.date)}</div>
+      <div style="margin-top:.5rem">${o.items.map(i=>`<div>${esc(i.name)}（${esc(i.temp)}・${esc(i.sugar)}）×${i.qty}・500 mL</div>`).join('')}</div>
+      ${o.token?`<div class="qr" data-c="${esc(o.no)}|${esc(o.token)}"></div><div class="mut">請向店員出示此二維碼取餐</div>`:''}</div>`).join(''):'<p class="mut">暫時沒有訂單。</p>';
+    document.querySelectorAll('.qr').forEach(e=>new QRCode(e,{text:e.dataset.c,width:176,height:176}));
+  }catch(e){$('#mineList').innerHTML=`<p class="err">${esc(e.message)}</p>`}
+}
+
+/* ---------- 後台 ---------- */
+async function login(){
+  const p=$('#aPw').value;
+  try{await api({a:'login',pw:p});pw=p;$('#aLogin').hidden=true;$('#aPanel').hidden=false;$('#aPw').value='';$('#aMsg').textContent='';tab('orders')}
+  catch(e){$('#aMsg').textContent=e.message}
+}
+function logout(){pw='';stopScan();$('#aPanel').hidden=true;$('#aLogin').hidden=false}
+function tab(t){
+  curTab=t;stopScan();
+  ['orders','menu','scan'].forEach(x=>{$('#p'+x[0].toUpperCase()+x.slice(1)).hidden=x!=t;$('#t'+x[0].toUpperCase()+x.slice(1)).classList.toggle('alt',x!=t)});
+  if(t=='orders')loadOrders();if(t=='menu')renderAdminItems();
+}
+async function loadOrders(){
+  try{
+    const r=await api({a:'orders',pw}),rank={new:0,making:1,ready:2,picked:3};
+    const L=r.orders.sort((a,b)=>rank[a.status]-rank[b.status]||(a.no<b.no?1:-1));
+    $('#pOrders').innerHTML=L.length?L.map(o=>`<div class="order s-${o.status}"><div class="row"><span class="no">${esc(o.no)}</span><span class="st">${ST[o.status]||o.status}</span></div>
+      <div class="mut">${esc(o.date)}・手機 ${esc(o.phone)}</div>
+      <div style="margin:.5rem 0">${o.items.map(i=>`<div>${esc(i.name)}（${esc(i.temp)}・${esc(i.sugar)}）×${i.qty}</div>`).join('')}</div>
+      ${o.status=='new'?`<button onclick="setSt('${esc(o.no)}','making')">接單，開始製作</button>`:o.status=='making'?`<button onclick="setSt('${esc(o.no)}','ready')">製作完成</button>`:o.status=='ready'?'<span class="mut">等待顧客出示二維碼，請到「掃碼完成」</span>':''}</div>`).join(''):'<p class="mut">暫時沒有訂單。</p>';
+  }catch(e){$('#pOrders').innerHTML=`<p class="err">${esc(e.message)}</p>`}
+}
+async function setSt(no,s){try{await api({a:'status',pw,no,s});loadOrders()}catch(e){alert(e.message)}}
+
+function renderAdminItems(){
+  $('#catList').innerHTML=[...new Set(menu.map(i=>i.cat).filter(Boolean))].map(c=>`<option value="${esc(c)}">`).join('');
+  $('#aItems').innerHTML=menu.length?menu.map(i=>`<div class="order row" style="border-left-color:var(--pine)"><div class="row" style="justify-content:flex-start"><div class="thumb" style="${i.photo?`background-image:url(${i.photo})`:''}"></div><div><b>${esc(i.name)}</b><div class="mut">${esc(i.cat)}・${esc(i.temps)}・${esc(i.sugars)}</div></div></div><div><button class="alt sm" onclick="editItem('${esc(i.id)}')">編輯</button> <button class="sm" onclick="delItem('${esc(i.id)}')">刪除</button></div></div>`).join(''):'<p class="mut">目前沒有飲品，請在上方新增。</p>';
+}
+function resetForm(){['fId','fName','fCat','fDesc'].forEach(k=>$('#'+k).value='');$('#fPhoto').value='';$('#fCold').checked=true;$('#fHot').checked=false;$('#fSugar').value='無糖,三分糖,半糖,正常糖';$('#fTitle').textContent='新增飲品';$('#fMsg').textContent=''}
+function editItem(id){
+  const i=menu.find(x=>x.id==id);if(!i)return;
+  $('#fId').value=i.id;$('#fName').value=i.name;$('#fCat').value=i.cat;$('#fDesc').value=i.desc;$('#fSugar').value=i.sugars;
+  $('#fCold').checked=split(i.temps).includes('凍飲');$('#fHot').checked=split(i.temps).includes('熱飲');
+  $('#fTitle').textContent='編輯飲品（不選新照片則保留原照片）';window.scrollTo(0,0);
+}
+function shrink(f){return new Promise(res=>{const im=new Image();im.onload=()=>{const k=Math.min(1,300/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);let q=.75,d;do{d=c.toDataURL('image/jpeg',q);q-=.1}while(d.length>45000&&q>.2);res(d)};im.src=URL.createObjectURL(f)})}
+async function saveItem(){
+  const t=[$('#fCold').checked?'凍飲':'',$('#fHot').checked?'熱飲':''].filter(Boolean).join(',');
+  if(!$('#fName').value.trim()||!t||!split($('#fSugar').value).length){$('#fMsg').textContent='請填名稱、至少一個溫度和糖分選項';return}
+  const f=$('#fPhoto').files[0];
+  const item={id:$('#fId').value||Date.now().toString(36),name:$('#fName').value.trim(),cat:$('#fCat').value.trim(),desc:$('#fDesc').value.trim(),photo:f?await shrink(f):'',temps:t,sugars:split($('#fSugar').value).join(',')};
+  $('#fMsg').textContent='儲存中…';
+  try{await api({a:'save',pw,item});resetForm();$('#fMsg').textContent='已儲存';await loadMenu()}catch(e){$('#fMsg').textContent=e.message}
+}
+async function delItem(id){if(!confirm('確定刪除此飲品？'))return;try{await api({a:'del',pw,id});loadMenu()}catch(e){alert(e.message)}}
+
+/* ---------- 掃碼 ---------- */
+async function startScan(){
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
+    const v=$('#vid');v.srcObject=stream;await v.play();tick();
+  }catch(e){$('#scanMsg').innerHTML='<span class="err">無法開啟相機，請改用手動輸入</span>'}
+}
+function tick(){
+  const v=$('#vid'),c=$('#cv');
+  if(v.readyState===v.HAVE_ENOUGH_DATA){
+    c.width=v.videoWidth;c.height=v.videoHeight;const x=c.getContext('2d');x.drawImage(v,0,0);
+    const d=x.getImageData(0,0,c.width,c.height),q=jsQR(d.data,d.width,d.height);
+    if(q&&q.data&&q.data!==lastCode){lastCode=q.data;doScan(q.data);setTimeout(()=>lastCode='',3000)}
+  }
+  raf=requestAnimationFrame(tick);
+}
+function stopScan(){cancelAnimationFrame(raf);if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
+async function doScan(code){
+  try{const r=await api({a:'scan',pw,code:String(code).trim()});$('#scanMsg').innerHTML=`<span class="ok">✔ 訂單 ${esc(r.no)} 已完成</span>`;$('#manual').value=''}
+  catch(e){$('#scanMsg').innerHTML=`<span class="err">✘ ${esc(e.message)}</span>`}
+}
+
+setInterval(()=>{if(view=='mine')loadMine();if(view=='admin'&&pw&&curTab=='orders')loadOrders()},6000);
+loadMenu();
+</script></body></html>
